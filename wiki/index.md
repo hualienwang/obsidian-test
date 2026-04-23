@@ -64,8 +64,8 @@ graph-excluded: true
 
 ## Recent Synthesis
 
-（暫無）
+| 2026-04-23 | 台灣機車快遞市場現況與整合報告 | low | 10 sources |
 
 ## Outputs
 
-（暫無）
+| 2026-04-23 | taiwan-motorcycle-delivery-market-report | 市場報告 |
