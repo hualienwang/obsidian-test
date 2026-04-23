@@ -40,3 +40,8 @@
 - **2025年3月11日**：Delivery Hero 證實交易正式終止；Uber 需支付 2.5 億美元（約新台幣82億元）解約金
 - **公平會審查影響**：併購案被否決後，Uber Eats 在台灣的市場策略可能轉向其他擴張方向
 - **全球動向**：Uber Eats 持續退出部分市場（韓國2019、香港2021、義大利2023、以色列2023），但台灣市場持續穩健營運
+
+## 資料來源
+- Wikipedia: https://en.wikipedia.org/wiki/Uber_Eats
+- Wikipedia (中文): https://zh.wikipedia.org/wiki/Uber_Eats
+- 公平交易委員會公告 (2024-12-25)

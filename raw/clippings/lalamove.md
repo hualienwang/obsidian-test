@@ -55,3 +55,8 @@
 - **印度市場**：2018年進入印度，2020年11月因印度政府禁令被迫退出
 - **2022年**：進軍孟加拉達卡市場
 - **台灣市場**：持續在台營運機車及汽車快遞服務，資料不足（無重大近期公告）
+
+## 資料來源
+- Wikipedia: https://en.wikipedia.org/wiki/Lalamove
+- Wikipedia (中文): https://zh.wikipedia.org/wiki/Lalamove
+- Lalamove 官方網站: https://www.lalamove.com/
