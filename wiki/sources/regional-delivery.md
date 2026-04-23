@@ -37,8 +37,7 @@ canonical_source: ""
 
 ## Entities Extracted
 
-- [[hsinchu-logistics]]
-- [[chunghwa-post]]
+- [[regional-logistics]]
 
 ## Contradictions
 

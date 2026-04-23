@@ -27,7 +27,7 @@ Uber Eats 是台灣最大外送平台（市佔約50-60%+），採 crowdsourced �
 - 營運模式：餐廳外送 + 訂閱制（Uber One），crowdsourced 騎手
 - 定價：動態定價，尖峰時段加成
 - 2024年市佔率約 50-60%+，台灣市場第一
-- 2024年嘗試以 $9.5B 收購 foodpanda 台灣遭公平會否決
+- 2024年嘗試以 $950M（9.5億美元）收購 foodpanda 台灣遭公平會否決
 - 技術能力：App 下單、GPS 追蹤、Uber One 訂閱
 
 ## Concepts Extracted
