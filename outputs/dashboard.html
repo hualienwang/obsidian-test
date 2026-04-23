@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台灣機車快遞市場儀表板</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <style>
+        :root {
+            --bg-primary: #0f1117;
+            --bg-card: #1a1d2e;
+            --bg-card-hover: #222640;
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --border: #2d3154;
+            --accent: #6366f1;
+            --accent-light: #818cf8;
+            --green: #22c55e;
+            --red: #ef4444;
+            --yellow: #eab308;
+            --blue: #3b82f6;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            padding: 24px;
+            min-height: 100vh;
+        }
+        h1 { font-size: 1.5rem; margin-bottom: 4px; }
+        h2 { font-size: 1.1rem; margin-bottom: 12px; color: var(--text-secondary); }
+        .header { margin-bottom: 24px; }
+        .header p { color: var(--text-secondary); font-size: 0.85rem; }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .kpi-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            transition: border-color 0.2s;
+        }
+        .kpi-card:hover { border-color: var(--accent); }
+        .kpi-label { font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; }
+        .kpi-value { font-size: 1.8rem; font-weight: 700; margin: 4px 0; }
+        .kpi-sub { font-size: 0.75rem; color: var(--text-secondary); }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .chart-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+        }
+        .chart-card canvas { max-height: 320px; }
+
+        .table-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            overflow-x: auto;
+            margin-bottom: 24px;
+        }
+        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { color: var(--text-secondary); font-weight: 600; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.5px; }
+        tr:hover td { background: var(--bg-card-hover); }
+        .badge {
+            display: inline-block; padding: 2px 8px; border-radius: 9999px;
+            font-size: 0.7rem; font-weight: 600;
+        }
+        .badge-large { background: rgba(99,102,241,0.2); color: var(--accent-light); }
+        .badge-medium { background: rgba(59,130,246,0.2); color: var(--blue); }
+        .badge-other { background: rgba(148,163,184,0.2); color: var(--text-secondary); }
+
+        .footer { text-align: center; color: var(--text-secondary); font-size: 0.75rem; padding: 16px 0; border-top: 1px solid var(--border); }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>台灣機車快遞市場儀表板</h1>
+        <p>基於 10 個平台資料來源 · 資料日期 2026-04-23 · 知識庫合成報告</p>
+    </div>
+
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-label">兼職機車外送運力</div>
+            <div class="kpi-value">46.6萬</div>
+            <div class="kpi-sub">2022年突破（輛）</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">全球市場規模</div>
+            <div class="kpi-value">$1,682億</div>
+            <div class="kpi-sub">2024年（美元），CAGR 21.1%</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Uber Eats 市佔</div>
+            <div class="kpi-value">50-60%+</div>
+            <div class="kpi-sub">台灣市場第一</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">foodpanda 市佔</div>
+            <div class="kpi-value">30-40%</div>
+            <div class="kpi-sub">台灣市場第二</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Lalamove 起跳價</div>
+            <div class="kpi-value">NT$75</div>
+            <div class="kpi-sub">機車配送最低價</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">7-ELEVEN 門市</div>
+            <div class="kpi-value">7,110+</div>
+            <div class="kpi-sub">物流節點（2024年）</div>
+        </div>
+    </div>
+
+    <div class="chart-grid">
+        <div class="chart-card">
+            <h2>市場份額分布</h2>
+            <canvas id="marketShareChart"></canvas>
+        </div>
+        <div class="chart-card">
+            <h2>平台起跳價格比較（NT$）</h2>
+            <canvas id="pricingChart"></canvas>
+        </div>
+    </div>
+
+    <div class="chart-grid">
+        <div class="chart-card">
+            <h2>市場發展時間軸</h2>
+            <canvas id="timelineChart"></canvas>
+        </div>
+        <div class="chart-card">
+            <h2>自有車隊規模比較</h2>
+            <canvas id="fleetChart"></canvas>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <h2>平台完整比較</h2>
+        <table id="platformTable">
+            <thead>
+                <tr>
+                    <th>平台</th>
+                    <th>層級</th>
+                    <th>營運模式</th>
+                    <th>起跳價</th>
+                    <th>市佔</th>
+                    <th>覆蓋範圍</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <div class="footer">
+        資料來源：wiki/sources/ · wiki/outputs/2026-04-23-taiwan-motorcycle-delivery-market-report.md
+    </div>
+
+    <script>
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.borderColor = '#2d3154';
+        Chart.defaults.font.family = '-apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif';
+
+        // 1. Market Share Doughnut
+        new Chart(document.getElementById('marketShareChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Uber Eats', 'foodpanda', 'Foodomo', 'Lalamove', '其他'],
+                datasets: [{
+                    data: [55, 35, 5, 3, 2],
+                    backgroundColor: ['#6366f1', '#ec4899', '#22c55e', '#eab308', '#64748b'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: { callbacks: { label: (ctx) => `${ctx.label}: ~${ctx.raw}%` } }
+                }
+            }
+        });
+
+        // 2. Pricing Bar Chart
+        new Chart(document.getElementById('pricingChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Lalamove', 'foodpanda\nPandago', 'Uber Eats\n(動態)', '蝦皮店到店', '7-11\n宅急便'],
+                datasets: [{
+                    label: '起跳價 (NT$)',
+                    data: [75, 99, 100, 30, 65],
+                    backgroundColor: ['#eab308', '#ec4899', '#6366f1', '#3b82f6', '#22c55e'],
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true, title: { display: true, text: 'NT$' } } }
+            }
+        });
+
+        // 3. Timeline Horizontal Bar
+        new Chart(document.getElementById('timelineChart'), {
+            type: 'bar',
+            data: {
+                labels: ['幫你送(FEX)', 'foodpanda', 'Lalamove', 'Foodomo', 'Uber Eats', '蝦皮店到店'],
+                datasets: [{
+                    label: '進入台灣年份',
+                    data: [2012, 2013, 2015, 2015, 2016, 2020],
+                    backgroundColor: ['#22c55e', '#ec4899', '#eab308', '#3b82f6', '#6366f1', '#f97316'],
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: { x: { min: 2010, max: 2026, title: { display: true, text: '年份' } } }
+            }
+        });
+
+        // 4. Fleet Size Bar Chart
+        new Chart(document.getElementById('fleetChart'), {
+            type: 'bar',
+            data: {
+                labels: ['新瑞宅配', '宅配通', '嘉里大榮'],
+                datasets: [{
+                    label: '機車數量',
+                    data: [1000, 225, 110],
+                    backgroundColor: ['#6366f1', '#ec4899', '#22c55e'],
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true, title: { display: true, text: '機車數' } } }
+            }
+        });
+
+        // 5. Platform Comparison Table
+        const platforms = [
+            { name: 'Uber Eats', tier: 'large', mode: '餐廳外送 + 訂閱制', price: '動態定價', share: '50-60%+', coverage: '北北基桃竹中嘉南高' },
+            { name: 'foodpanda', tier: 'large', mode: '餐廳外送 + Pandago', price: 'NT$99 起', share: '30-40%', coverage: '全台主要都會區' },
+            { name: 'Foodomo', tier: 'large', mode: '餐廳外送', price: 'NT$69 起', share: '~5%', coverage: '雙北、桃園、台中、高雄' },
+            { name: 'Lalamove', tier: 'medium', mode: '點對點城內物流', price: 'NT$75 起', share: '未公開', coverage: '北北基桃竹中南高' },
+            { name: '蝦皮店到店', tier: 'medium', mode: '店到店配送', price: 'NT$30 起', share: '未公開', coverage: '全台 1,600+ 門市' },
+            { name: '7-11 宅急便', tier: 'medium', mode: '門市物流', price: 'NT$65 起', share: '未公開', coverage: '全台 7,110+ 門市' },
+            { name: 'GOGORO', tier: 'other', mode: '合作配送', price: '合作方案', share: '未公開', coverage: '合作平台範圍' },
+            { name: '區域性快遞', tier: 'other', mode: '自有車隊配送', price: '議價', share: '區域性', coverage: '各縣市區域' },
+            { name: '個人跑腿', tier: 'other', mode: '眾包/仲介', price: 'NT$100 起', share: '未公開', coverage: '都會區' },
+            { name: '眾包配送', tier: 'other', mode: '彈性運力媒合', price: 'NT$80 起', share: '未公開', coverage: '都會區' }
+        ];
+        const tbody = document.querySelector('#platformTable tbody');
+        platforms.forEach(p => {
+            const tierLabel = p.tier === 'large' ? '大型' : p.tier === 'medium' ? '中型' : '其他';
+            const tierClass = p.tier === 'large' ? 'badge-large' : p.tier === 'medium' ? 'badge-medium' : 'badge-other';
+            const row = document.createElement('tr');
+            row.innerHTML = `<td><strong>${p.name}</strong></td><td><span class="badge ${tierClass}">${tierLabel}</span></td><td>${p.mode}</td><td>${p.price}</td><td>${p.share}</td><td>${p.coverage}</td>`;
+            tbody.appendChild(row);
+        });
+    </script>
+</body>
+</html>
